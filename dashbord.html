@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Garden ERP Dashboard</title>
+</head>
+<link rel="stylesheet" href="style.css">
+<body>
+
+<!-- HEADER -->
+<header class="dashboard-header">
+
+    <div class="header-left">
+        <div class="logo">🌿 Green Garden</div>
+        <button class="menu-btn" id="menuButton" onclick="toggleMenu()"
+                aria-controls="sidebar" aria-expanded="false">
+            ☰ Menu
+        </button>
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="searchInput"
+        placeholder="Search modules, pages...">
+        <button onclick="searchModules()">Search</button>
+    </div>
+
+    <div class="header-right">
+
+        <span id="timer">00:10:00</span>
+
+        <button class="subscribe-btn" onclick="openSubscribe()">
+            Subscribe
+        </button>
+
+        <div class="profile-container">
+
+            <button class="profile-btn" onclick="toggleProfile()">
+                👤
+            </button>
+
+            <div class="profile-dropdown" id="profileDropdown">
+                <button onclick="openEditProfile()">
+                    ✏️ Edit Profile
+                </button>
+
+                <button onclick="logout()">
+                    🚪 Log Out
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+</header>
+
+<!-- DASHBOARD -->
+<div class="dashboard">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar collapsed" id="sidebar">
+
+        <h3>MEDIA LIBRARY</h3>
+
+        <div class="module active" onclick="selectModule(this,'Photos')">
+            <span class="module-icon">🖼️</span>
+            <span class="module-name">Photos</span>
+        </div>
+
+        <div class="module" onclick="selectModule(this,'Videos')">
+            <span class="module-icon">🎬</span>
+            <span class="module-name">Videos</span>
+        </div>
+
+        <div class="module" onclick="selectModule(this,'Music')">
+            <span class="module-icon">🎵</span>
+            <span class="module-name">Music</span>
+        </div>
+
+        <div class="module" onclick="selectModule(this,'Files / Documents')">
+            <span class="module-icon">📁</span>
+            <span class="module-name">Files / Documents</span>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" aria-label="Dashboard content">
+        <section class="hero-slider" id="heroSlider" aria-label="Garden highlights"
+                 aria-roledescription="carousel">
+            <article class="hero-slide" aria-roledescription="slide" aria-label="1 of 3">
+                <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&amp;fit=crop&amp;w=1800&amp;q=85"
+                     alt="Lush green plants growing in a garden">
+                <div class="hero-slide-caption">
+                    <h1>Grow a greener tomorrow</h1>
+                    <p>Keep your garden projects organized in one place.</p>
+                </div>
+            </article>
+            <article class="hero-slide" aria-roledescription="slide" aria-label="2 of 3" hidden>
+                <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&amp;fit=crop&amp;w=1800&amp;q=85"
+                     alt="Colorful flowers blooming in a garden">
+                <div class="hero-slide-caption">
+                    <h1>Make room for new growth</h1>
+                    <p>Capture and share the progress of every season.</p>
+                </div>
+            </article>
+            <article class="hero-slide" aria-roledescription="slide" aria-label="3 of 3" hidden>
+                <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&amp;fit=crop&amp;w=1800&amp;q=85"
+                     alt="Sunlight shining through a green forest">
+                <div class="hero-slide-caption">
+                    <h1>Find inspiration outdoors</h1>
+                    <p>Your Green Garden workspace, ready to explore.</p>
+                </div>
+            </article>
+            <button class="hero-slider-control hero-slider-previous" type="button"
+                    aria-label="Previous slide">‹</button>
+            <button class="hero-slider-control hero-slider-next" type="button"
+                    aria-label="Next slide">›</button>
+            <div class="hero-slider-dots" aria-label="Choose a slide">
+                <button type="button" class="active" aria-label="Show slide 1" aria-current="true"></button>
+                <button type="button" aria-label="Show slide 2"></button>
+                <button type="button" aria-label="Show slide 3"></button>
+            </div>
+        </section>
+        <section class="cards numbered-cards" aria-label="Numbered cards">
+            <article class="numbered-card media-summary-card photos-summary-card">
+                <div class="summary-card-title">
+                    <span class="summary-card-number">1</span>
+                    <h2 aria-label="Photos Files">𝓟𝓱𝓸𝓽𝓸𝓼 𝓕𝓲𝓵𝓮𝓼</h2>
+                </div>
+                <p class="media-count" id="photosCount" aria-label="0 photos uploaded">
+                    0 𝓹𝓱𝓸𝓽𝓸𝓼 𝓾𝓹𝓵𝓸𝓪𝓭𝓮𝓭
+                </p>
+                <div class="latest-upload">
+                    <p><strong aria-label="Latest upload">𝓛𝓪𝓽𝓮𝓼𝓽 𝓾𝓹𝓵𝓸𝓪𝓭</strong>
+                        <span id="latestPhotoName" aria-label="No uploads yet">
+                            𝓝𝓸 𝓾𝓹𝓵𝓸𝓪𝓭𝓼 𝔂𝓮𝓽
+                        </span>
+                    </p>
+                </div>
+            </article>
+            <article class="numbered-card media-summary-card">
+                <div class="summary-card-title">
+                    <span class="summary-card-number">2</span>
+                    <h2 aria-label="Videos Files">𝓥𝓲𝓭𝓮𝓸𝓼 𝓕𝓲𝓵𝓮𝓼</h2>
+                </div>
+                <p class="media-count" id="videosCount" aria-label="0 videos uploaded">
+                    0 𝓿𝓲𝓭𝓮𝓸𝓼 𝓾𝓹𝓵𝓸𝓪𝓭𝓮𝓭
+                </p>
+                <div class="latest-upload">
+                    <p><strong aria-label="Latest upload">𝓛𝓪𝓽𝓮𝓼𝓽 𝓾𝓹𝓵𝓸𝓪𝓭</strong>
+                        <span id="latestVideoName" aria-label="No uploads yet">
+                            𝓝𝓸 𝓾𝓹𝓵𝓸𝓪𝓭𝓼 𝔂𝓮𝓽
+                        </span>
+                    </p>
+                </div>
+            </article>
+            <article class="numbered-card media-summary-card">
+                <div class="summary-card-title">
+                    <span class="summary-card-number">3</span>
+                    <h2 aria-label="Music Files">𝓜𝓾𝓼𝓲𝓬 𝓕𝓲𝓵𝓮𝓼</h2>
+                </div>
+                <p class="media-count" id="musicCount" aria-label="0 music files uploaded">
+                    0 𝓶𝓾𝓼𝓲𝓬 𝓯𝓲𝓵𝓮𝓼 𝓾𝓹𝓵𝓸𝓪𝓭𝓮𝓭
+                </p>
+                <div class="latest-upload">
+                    <p><strong aria-label="Latest upload">𝓛𝓪𝓽𝓮𝓼𝓽 𝓾𝓹𝓵𝓸𝓪𝓭</strong>
+                        <span id="latestMusicName" aria-label="No uploads yet">
+                            𝓝𝓸 𝓾𝓹𝓵𝓸𝓪𝓭𝓼 𝔂𝓮𝓽
+                        </span>
+                    </p>
+                </div>
+            </article>
+            <article class="numbered-card"><h2>4</h2></article>
+        </section>
+        <div class="photo-gallery" id="uploadedPhotos" aria-label="Uploaded photos" hidden></div>
+    </main>
+
+</div>
+
+<input type="file" id="videoFilesInput" accept="video/*" multiple hidden>
+<input type="file" id="musicFilesInput" accept="audio/*" multiple hidden>
+
+<div class="photo-upload-modal" id="photoUploadModal" hidden>
+    <section class="photo-upload-dialog" role="dialog" aria-modal="true"
+             aria-labelledby="photoUploadTitle">
+        <header class="photo-upload-header">
+            <h2 id="photoUploadTitle">Upload Photos</h2>
+            <button type="button" class="photo-upload-close" id="closePhotoUpload"
+                    aria-label="Close upload dialog">×</button>
+        </header>
+
+        <div class="photo-upload-content">
+            <div class="photo-dropzone" id="photoDropzone">
+                <input type="file" id="photoFiles" accept="image/*" multiple>
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                    <path d="M13 34H10a7 7 0 0 1-.7-14A13 13 0 0 1 34 17a8 8 0 0 1 4 15h-3"></path>
+                    <path d="M24 39V25m-6 6 6-6 6 6"></path>
+                </svg>
+                <p>Drop photos to upload</p>
+                <span>or</span>
+                <button type="button" class="browse-photos-button" id="browsePhotos">
+                    browse
+                </button>
+                <div class="selected-photo-files" id="selectedPhotoFiles"
+                     aria-live="polite">No photos selected</div>
+            </div>
+
+            <div class="photo-upload-options">
+                <div class="photo-upload-tabs" role="tablist" aria-label="Upload settings">
+                    <button type="button" class="active" role="tab"
+                            aria-selected="true" data-upload-tab="options">Options</button>
+                    <button type="button" role="tab"
+                            aria-selected="false" data-upload-tab="description">Description</button>
+                    <button type="button" role="tab"
+                            aria-selected="false" data-upload-tab="advanced">Advanced</button>
+                </div>
+
+                <div class="photo-upload-panel" data-upload-panel="options">
+                    <label for="notifyEmail">Notify by email</label>
+                    <input type="text" id="notifyEmail" placeholder="Nobody">
+
+                    <div class="photo-upload-selects">
+                        <div>
+                            <label for="photoCategory">Category</label>
+                            <select id="photoCategory">
+                                <option>None</option>
+                                <option>Garden</option>
+                                <option>Plants</option>
+                                <option>Events</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="photoPrivacy">Privacy</label>
+                            <select id="photoPrivacy">
+                                <option>Private</option>
+                                <option>Everyone on project</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <p class="upload-notice">Photos will be added to this browser only.</p>
+                    <label class="send-copy-option">
+                        <input type="checkbox" id="sendPhotoCopy">
+                        Send me a copy
+                    </label>
+                </div>
+
+                <div class="photo-upload-panel" data-upload-panel="description" hidden>
+                    <label for="photoDescription">Description</label>
+                    <textarea id="photoDescription" rows="5"
+                              placeholder="Add a description for these photos"></textarea>
+                </div>
+
+                <div class="photo-upload-panel" data-upload-panel="advanced" hidden>
+                    <label class="preserve-photo-option">
+                        <input type="checkbox" id="preservePhotoQuality" checked>
+                        Keep original photo quality
+                    </label>
+                    <p class="upload-notice">Photos are added without changing their original files.</p>
+                </div>
+
+                <div class="photo-upload-actions">
+                    <button type="button" class="upload-photos-submit" id="uploadPhotos"
+                            disabled>Upload Photos</button>
+                    <button type="button" class="cancel-photo-upload" id="cancelPhotoUpload">
+                        Cancel
+                    </button>
+                </div>
+                <p class="photo-upload-help">Choose one or more image files to continue.</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="social-links">
+        <a href="https://facebook.com" target="_blank">f</a>
+        <a href="https://instagram.com" target="_blank">◎</a>
+        <a href="https://twitter.com" target="_blank">𝕏</a>
+        <a href="https://youtube.com" target="_blank">▶</a>
+    </div>
+
+    <div class="footer-links">
+        <a href="#" onclick="footerInfo('About Us',event)">About Us</a>
+        <a href="#" onclick="footerInfo('Contact Us',event)">Contact Us</a>
+        <a href="mailto:support@example.com">Email</a>
+        <a href="#" onclick="footerInfo('Documentation',event)">Documentation</a>
+    </div>
+
+    <div style="font-size:12px;color:#777">
+        © 2026 Green Garden
+    </div>
+
+</footer>
+
+
+<!-- SUBSCRIPTION POPUP -->
+<div class="modal" id="subscribeModal">
+
+    <div class="modal-content">
+
+        <button class="close-btn" onclick="closeModal('subscribeModal')">
+            ×
+        </button>
+
+        <h2>Choose Your Subscription Plan</h2>
+
+        <div class="plans">
+
+            <div class="plan">
+                <h3>Basic Plan</h3>
+                <div class="price">₹99/-</div>
+                <p>Validity: 1 Month</p>
+                <button onclick="choosePlan('Basic Plan','99','1 Month')">
+                    Subscribe Now
+                </button>
+            </div>
+
+            <div class="plan">
+                <h3>Standard Plan</h3>
+                <div class="price">₹399/-</div>
+                <p>Validity: 3 Months</p>
+                <button onclick="choosePlan('Standard Plan','399','3 Months')">
+                    Subscribe Now
+                </button>
+            </div>
+
+            <div class="plan">
+                <h3>Premium Plan</h3>
+                <div class="price">₹999/-</div>
+                <p>Validity: 1 Year</p>
+                <button onclick="choosePlan('Premium Plan','999','1 Year')">
+                    Subscribe Now
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- EDIT PROFILE POPUP -->
+<div class="modal" id="editModal">
+
+    <div class="modal-content" style="max-width:480px">
+
+        <button class="close-btn" onclick="closeModal('editModal')">
+            ×
+        </button>
+
+        <h2>Edit Profile</h2>
+
+        <form class="edit-form" id="editForm">
+
+            <label>Full Name</label>
+            <input type="text" id="editName"
+            placeholder="Enter full name" required>
+
+            <label>Email Address</label>
+            <input type="email" id="editEmail"
+            placeholder="Enter email address" required>
+
+            <label>Phone Number</label>
+            <input type="tel" id="editPhone"
+            placeholder="Enter phone number">
+
+            <button type="submit">Save Changes</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
